@@ -13,11 +13,11 @@ if(PROFILE.photo){$('photo').classList.add('has');$('photo').innerHTML=`<img src
 const flip=v=>nick.classList.toggle('on',v);
 let turn=0;
 let nodding=false; // 인트로를 막 열었을 때는 마우스가 이름 위에 있어도 달그락거리지 않음 (폴더를 누른 자리가 이름 위라서)
-// 마우스를 올리면 살짝 달그락거리기만 하고, 누르면 뒤집힙니다. 다시 누르면 돌아옵니다
+// 마우스를 올리면 살짝 달그락거리기만 하고, 누르면 뒤집혔다가 2.5초 뒤에 돌아옵니다. 그 전에 다시 누르면 바로 돌아옵니다
 let rattle;
 nick.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||nodding||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   rattle?.cancel();rattle=nick.querySelector('.word').animate({rotate:['0deg','-2.4deg','2deg','-1.4deg','.8deg','0deg']},{duration:420,easing:'ease-in-out'})});
-nick.addEventListener('click',()=>{rattle?.cancel();flip()});
+let back;nick.addEventListener('click',()=>{rattle?.cancel();clearTimeout(back);flip();if(nick.classList.contains('on'))back=setTimeout(()=>flip(false),2500)});
 const nextWord=()=>{
   const s=[...mods.children];s.forEach(e=>e.classList.remove('past'));
   s[turn].className='past';turn=(turn+1)%s.length;s[turn].className='now';
